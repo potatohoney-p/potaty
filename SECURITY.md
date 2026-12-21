@@ -8,13 +8,19 @@ Potaty has not published a stable release yet. Security fixes target the latest 
 
 ## Report a vulnerability
 
-Use GitHub's private vulnerability-reporting flow:
+Do not put details of a suspected vulnerability in a public issue, pull request, or discussion.
 
-<https://github.com/potatohoney-p/potaty/security/advisories/new>
+1. If the repository's
+   [Security tab](https://github.com/potatohoney-p/potaty/security) offers
+   **Report a vulnerability** (GitHub private vulnerability reporting), use it:
+   <https://github.com/potatohoney-p/potaty/security/advisories/new>.
+2. If that option is unavailable, open a
+   [Security contact request](https://github.com/potatohoney-p/potaty/issues/new?template=security_contact.yml)
+   issue that asks for a private contact. Do not include any details of the vulnerability in the
+   issue. The maintainer will reply there with a private channel, for example a draft security
+   advisory that you are added to.
 
-If that flow is unavailable, contact the repository owner privately through GitHub. Do not open a public issue for an exploitable vulnerability.
-
-Include, when possible:
+In the private report, include, when possible:
 
 - affected commit or version;
 - affected endpoint, module, or deployment mode;
@@ -27,7 +33,7 @@ Do not send real customer data, production tokens, private repository contents, 
 
 ## Response process
 
-Maintainers will acknowledge a report, reproduce it, assess severity, prepare tests and a fix, and coordinate disclosure. Timing depends on impact and maintainer availability; reporters will receive updates through the private advisory.
+Maintainers will acknowledge a report, reproduce it, assess severity, prepare tests and a fix, and coordinate disclosure. Timing depends on impact and maintainer availability; reporters will receive updates through the private advisory or the private channel agreed in the contact-request issue.
 
 ## Security boundaries
 
@@ -74,4 +80,4 @@ graph on every update; a future range correction must not be mistaken for a new 
 
 ## Secrets accidentally committed
 
-Rotate or revoke the credential first. Removing it from the current file is not sufficient because Git history and caches may retain it. After rotation, notify maintainers privately so history, CI logs, packages, and images can be assessed.
+Rotate or revoke the credential first. Removing it from the current file is not sufficient because Git history and caches may retain it. After rotation, notify maintainers privately through the route in [Report a vulnerability](#report-a-vulnerability) so history, CI logs, packages, and images can be assessed.
