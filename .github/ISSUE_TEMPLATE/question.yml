@@ -6,7 +6,8 @@ body:
     attributes:
       value: |
         Search existing issues and read the troubleshooting guide first. Questions must use
-        synthetic or redacted examples. Security vulnerabilities belong in the private report form.
+        synthetic or redacted examples. Report security vulnerabilities through the private
+        route in SECURITY.md, not in this form.
 
   - type: dropdown
     id: topic

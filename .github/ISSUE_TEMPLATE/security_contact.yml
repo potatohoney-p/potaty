@@ -1,0 +1,20 @@
+name: Security contact request
+description: Ask for a private channel to report a vulnerability. Do not include any details.
+title: "Security contact request"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use it only to ask for a private channel when the Security tab does
+        not offer "Report a vulnerability". Do not describe the vulnerability, the affected code,
+        reproduction steps, or impact here. The maintainer will reply in this issue with a private
+        channel, for example a draft security advisory that you are added to. See
+        [SECURITY.md](https://github.com/potatohoney-p/potaty/blob/main/SECURITY.md).
+
+  - type: checkboxes
+    id: no_details
+    attributes:
+      label: Disclosure check
+      options:
+        - label: This issue contains no details of the vulnerability, the affected code, reproduction steps, or impact.
+          required: true

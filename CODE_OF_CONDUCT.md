@@ -26,7 +26,7 @@ This policy applies in repository issues, pull requests, discussions, reviews, c
 
 ## Reporting and enforcement
 
-For an urgent or sensitive conduct report, use the repository's private advisory form at <https://github.com/potatohoney-p/potaty/security/advisories/new> and begin the title with `Code of Conduct`. For a non-sensitive moderation request, contact a maintainer through GitHub.
+For an urgent or sensitive conduct report, use the private route in [SECURITY.md](SECURITY.md#report-a-vulnerability): the private advisory form when the Security tab offers it, otherwise a "Security contact request" issue that asks for a private channel and contains no details. Begin the title of the private report with `Code of Conduct`, and do not describe the concern in the public issue. For a non-sensitive moderation request, contact a maintainer through GitHub.
 
 Maintainers may edit or remove content, issue a warning, restrict participation, or permanently ban an account. Reports will be handled as privately as practical, and conflicts of interest will be avoided where possible.
 

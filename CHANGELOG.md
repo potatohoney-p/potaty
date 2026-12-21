@@ -38,6 +38,10 @@ Notable Potaty changes are documented here. The project follows [Keep a Changelo
   without a committed test report.
 - `docs/ARCHITECTURE.md` names MonoSketch as the source of the manual editor and of the bitmap
   and board modules that the ASCII renderer draws through.
+- `SECURITY.md` keeps GitHub private vulnerability reporting as the first route and adds a
+  fallback for when the Security tab does not offer it: a new "Security contact request" issue
+  form that asks for a private channel and carries no details. The issue chooser link, the
+  question form and `CODE_OF_CONDUCT.md` point to that route instead of the advisory form.
 
 ### Security
 
