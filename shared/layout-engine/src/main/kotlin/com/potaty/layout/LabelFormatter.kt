@@ -1,5 +1,14 @@
 /*
+ * Copyright (c) 2023, tuanchauict
  * Copyright (c) 2026, Potaty
+ *
+ * wrapLines and standardizeWords are derived from MonoSketch
+ * libs/shape/src/main/kotlin/mono/shape/shape/Text.kt (Text.RenderableText:
+ * createRenderableText, standardizeLines, toStandardizedWords) at upstream commit 5f94dad0,
+ * https://github.com/tuanchauict/MonoSketch, licensed under the Apache License 2.0.
+ * Modified by Potaty: widths are measured in display cells (DisplayCells.width) instead of
+ * String.length, over-long words are split with DisplayCells.chunks, and the code is copied
+ * into this layout module so that layout and the ASCII renderer wrap labels the same way.
  */
 
 package com.potaty.layout
@@ -39,7 +48,10 @@ object LabelFormatter {
         return Wrapped(actualInner, lines)
     }
 
-    /** Mirror of Text.RenderableText.standardizeLines (greedy fill, long-word chunking). */
+    /**
+     * Mirror of Text.RenderableText.standardizeLines (greedy fill, long-word chunking).
+     * Derived from MonoSketch Text.kt; see the file header for the upstream notice.
+     */
     private fun wrapLines(text: String, maxRowCharCount: Int): List<String> {
         if (maxRowCharCount <= 1) return text.map { it.toString() }
         return text.split("\n").flatMap { line ->

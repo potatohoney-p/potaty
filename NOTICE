@@ -21,6 +21,31 @@ Project: https://github.com/tuanchauict/MonoSketch
 Licensed under the Apache License, Version 2.0.
 Original copyright notices are retained in derived source files.
 
+Modification notice (Apache License 2.0, section 4(b)):
+Potaty is a modified version of MonoSketch. It was imported from upstream
+commit 5f94dad0a12ec58fc91130a60a90919dabac9f5d (2026-01-24) in Potaty commit
+c70cee0 (2026-06-23). The upstream git history is not part of this repository.
+Summary of the changes Potaty made in 2026 to files derived from MonoSketch:
+- Renamed packages mono.* to com.potaty.*, the monobitmap, monobitmap-manager
+  and monoboard modules to potaty-bitmap, potaty-bitmap-manager and
+  potaty-board, and Mono* classes (for example MonoBitmap, MonoBoard,
+  MonoSketchApplication) to Potaty* names; changed the product name in UI
+  strings and the page title.
+- Added display-cell width handling for Hangul, CJK and full-width characters
+  (libs/commons DisplayCells, used by Text and TextBitmapFactory).
+- Changed the saved-file extension to .potaty while still accepting .mono files.
+- Changed the build (Gradle settings, dependency versions, Tailwind and webpack
+  configuration), the HTML entry page, fonts, styles and application wiring to
+  host the Potaty workbench.
+- Removed upstream release workflows, IDE settings and helper scripts.
+- shared/layout-engine/src/main/kotlin/com/potaty/layout/LabelFormatter.kt
+  contains label-wrapping code adapted from MonoSketch
+  libs/shape/src/main/kotlin/mono/shape/shape/Text.kt.
+Derived files keep the original MonoSketch copyright line and add a separate
+"Copyright (c) 2026, Potaty" line. The backend/ and shared/ modules and the
+workbench code in app/ were added in Potaty. See
+docs/DIFFERENCES_FROM_UPSTREAM.md for the measured comparison.
+
 This distribution includes Pretendard:
 Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
 with Reserved Font Name Pretendard. Licensed under the SIL Open Font License 1.1;

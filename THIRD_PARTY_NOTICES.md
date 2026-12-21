@@ -7,11 +7,14 @@ Potaty source code is Apache-2.0 licensed. Third-party components remain under t
 ### MonoSketch
 
 Potaty's manual ASCII editor and supporting drawing modules are derived from MonoSketch. Potaty
-retains the original copyright notices in derived files and marks subsequent Potaty changes
-separately.
+retains the original copyright notices in derived files and adds a separate
+`Copyright (c) 2026, Potaty` line to files it changed. The modification notice in [NOTICE](NOTICE)
+summarizes those changes, and [docs/DIFFERENCES_FROM_UPSTREAM.md](docs/DIFFERENCES_FROM_UPSTREAM.md)
+records the measured comparison with upstream.
 
 - Copyright (c) 2023-2024, tuanchauict
 - Project: <https://github.com/tuanchauict/MonoSketch>
+- Imported from upstream commit `5f94dad0a12ec58fc91130a60a90919dabac9f5d` (2026-01-24)
 - Licence: Apache License 2.0
 - Licence text: [LICENSE](LICENSE)
 
