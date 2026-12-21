@@ -46,6 +46,21 @@ Gradle tasks on Linux for commit `1b6d4d3` and passed, but GitHub no longer serv
 (HTTP 410 when checked on 2026-12-21), so the counts cannot be confirmed from CI. They have not
 been re-run since 2026-07-23.
 
+The npm audit line above is out of date. As of 2026-12-21, `npm audit --audit-level=moderate`
+on the lockfile of commit `1b6d4d3` reports 4 advisories, all in build-time CSS tooling:
+2 high (`nanoid` below 3.3.18, `source-map-js` 1.0.0 to 1.2.1) and 2 moderate (`postcss` up to
+8.5.22, `postcss-selector-parser` up to 6.1.4). From 2026-08-23 to 2026-10-18, every CI run on
+a pull request that left the lockfile unchanged failed at the audit step, so the Kotlin style,
+test, build and container steps after it did not run. The last run that passed every step was
+[run 34773454514](https://github.com/potatohoney-p/potaty/actions/runs/34773454514)
+(2026-09-13), a Dependabot pull request that updated this lockfile on top of `1b6d4d3`.
+
+On 2026-12-21 the lockfile was updated within the existing `package.json` ranges (`nanoid`
+3.3.20, `postcss` 8.5.35, `postcss-selector-parser` 6.1.6, `source-map-js` 1.3.0);
+`package.json` is unchanged. `npm audit --audit-level=moderate --package-lock-only` then
+reports 0 findings. That update has not yet been through `npm ci` or the Gradle build; the next
+CI run is its first check.
+
 The Maven OSV scan still emits one Jackson range hit for 2.18.9. The authoritative advisory marks
 2.18.9 fixed and OSV's enumerated vulnerable versions omit it; see [Security](../SECURITY.md). Treat
 this as an explicit scanner-data adjudication, not a clean-scan claim or a hidden suppression.
