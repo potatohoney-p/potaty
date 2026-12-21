@@ -9,6 +9,10 @@ package com.potaty.html.toolbar.view.shapetool2
 
 import androidx.compose.runtime.Composable
 import com.potaty.ui.compose.ext.classes
+import org.jetbrains.compose.web.attributes.ATarget
+import org.jetbrains.compose.web.attributes.href
+import org.jetbrains.compose.web.attributes.target
+import org.jetbrains.compose.web.dom.A
 import org.jetbrains.compose.web.dom.Div
 import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
@@ -66,7 +70,25 @@ internal fun FooterView() {
                 )
             }
         ) {
-            Text("Potaty")
+            // The upstream footer linked to the MonoSketch repository. Keep a visible credit to
+            // the editor's upstream project next to the Potaty name.
+            Text("Potaty, based on")
+            A(
+                attrs = {
+                    classes(
+                        "ml-1",
+                        "underline",
+                        "text-[var(--shapetool-footer-color)]",
+                        "hover:text-[var(--shapetool-footer-hover-color)]",
+                        "active:text-[var(--shapetool-footer-active-color)]"
+                    )
+                    href("https://github.com/tuanchauict/MonoSketch")
+                    target(ATarget.Blank)
+                    attr("rel", "noopener noreferrer")
+                }
+            ) {
+                Text("MonoSketch")
+            }
         }
     }
 }
