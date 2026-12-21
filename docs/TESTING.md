@@ -58,8 +58,13 @@ test, build and container steps after it did not run. The last run that passed e
 On 2026-12-21 the lockfile was updated within the existing `package.json` ranges (`nanoid`
 3.3.20, `postcss` 8.5.35, `postcss-selector-parser` 6.1.6, `source-map-js` 1.3.0);
 `package.json` is unchanged. `npm audit --audit-level=moderate --package-lock-only` then
-reports 0 findings. That update has not yet been through `npm ci` or the Gradle build; the next
-CI run is its first check.
+reports 0 findings. With the updated lockfile, `npm ci --ignore-scripts`,
+`npm audit --audit-level=moderate` (0 findings) and `npm run tailwind:build` passed on macOS with
+Node 26 on 2026-12-21. `--ignore-scripts` skipped the only install script in the lockfile, which
+belongs to the optional macOS-only `fsevents` package that CI on Linux does not install. No JDK
+was available on that machine, so ktlint, the Gradle tests and the release build have not yet run
+on the December 2026 changes, which include this lockfile and the editor footer link in
+`IndicatorView.kt`. The next CI run is their first check.
 
 The Maven OSV scan still emits one Jackson range hit for 2.18.9. The authoritative advisory marks
 2.18.9 fixed and OSV's enumerated vulnerable versions omit it; see [Security](../SECURITY.md). Treat
