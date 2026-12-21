@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Source in. Verifiable ASCII out.</strong></p>
 
-<p align="center">A modified fork of <a href="https://github.com/tuanchauict/MonoSketch">MonoSketch</a> by Tuan Chau (Apache-2.0), imported from upstream commit <code>5f94dad0</code> (2026-01-24): the manual editor in <code>libs/</code> is mostly MonoSketch code, and the backend and diagram pipeline were added here. See <a href="docs/DIFFERENCES_FROM_UPSTREAM.md">differences from upstream</a>.</p>
+<p align="center">A modified fork of <a href="https://github.com/tuanchauict/MonoSketch">MonoSketch</a> by Tuan Chau (Apache-2.0), imported from upstream commit <code>5f94dad0</code> (2026-01-24): the manual editor in <code>libs/</code> is mostly MonoSketch code, and the backend and the Diagram IR, layout and renderer modules in <code>shared/</code> were added here (the ASCII renderer draws through MonoSketch's bitmap and board modules). See <a href="docs/DIFFERENCES_FROM_UPSTREAM.md">differences from upstream</a>.</p>
 
 <p align="center">
   <a href="https://github.com/potatohoney-p/potaty/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/potatohoney-p/potaty/actions/workflows/ci.yml/badge.svg" /></a>
@@ -156,7 +156,7 @@ finished public user flows. They require operator-owned credentials and live dep
 ```text
 app/                       Browser Studio and interaction controller
 backend/                   Ktor API, jobs, persistence, providers, GitHub
-libs/                      Manual ASCII editor and drawing primitives
+libs/                      Manual ASCII editor and drawing primitives (from MonoSketch)
 shared/diagram-ir/         Canonical evidence-linked Diagram IR
 shared/layout-engine/      Deterministic diagram layout
 shared/renderer-ascii/     Whitespace-preserving ASCII renderer
