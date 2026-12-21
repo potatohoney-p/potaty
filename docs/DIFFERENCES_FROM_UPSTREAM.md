@@ -81,9 +81,10 @@ the footer credit was restored in `7c0f017`.
 
 ### Current code (`1b6d4d3`) against `5f94dad0`
 
-`1b6d4d3` is the last commit on `main` before the attribution changes on this branch. Those
-changes add comments and documentation only, apart from the footer link, and are not included
-in these figures.
+`1b6d4d3` is the last commit before the December 2026 attribution changes (`7c0f017` to
+`90064c0`), which add notices, documentation, the comparison script and the footer link. The
+figures below are for `1b6d4d3`. Re-measured at `90064c0` with the same script, 19,057 of
+59,167 non-blank lines match upstream (32.2%; 67.8% new) and `libs/` is 98.0% upstream.
 
 | Scope | Non-blank lines | Matching upstream | New in Potaty |
 |---|---|---|---|
@@ -137,6 +138,8 @@ as deletions plus additions. Binary files are counted as files but not as lines.
 | `71755bc` | 2026-07-23 | chore: fix Dependabot Docker scope | 1 | +0 / -9 | same |
 | `1b6d4d3` | 2026-07-23 | docs: polish public repository presentation (#12) | 38 (22 deleted, 15 modified, 1 renamed) | +114 / -5,663 | 39 files, +235 / -5,784 |
 | `7c0f017` | 2026-12-21 | fix(ui): restore MonoSketch credit link in the editor footer | 1 | +23 / -1 | same |
+| `b3d130e` | 2026-12-21 | docs(license): add MonoSketch change notices and upstream comparison | 5 | +396 / -3 | same |
+| `90064c0` | 2026-12-21 | docs(readme): name MonoSketch up front and disclose agent-built work | 3 | +53 / -7 | same |
 
 Net change from the import to `1b6d4d3` (`git diff --shortstat -M c70cee0 1b6d4d3`): 529 files,
 +46,555 / -2,824.
@@ -162,7 +165,7 @@ reports under `docs/reviews/`, `docs/REPOSITORY_SETTINGS.md`, the planning docum
 upstream `Pipfile`, `Pipfile.lock`, `tools/dev-runner.py`,
 `tools/devops/remove_success_test_report`, `.run/` configurations and `libs/commons/README.md`.
 
-To list changes made after `1b6d4d3`, run `git log --numstat -M 1b6d4d3..`.
+Later commits are not listed here; run `git log --numstat -M 90064c0..` to see them.
 
 ## What remains upstream code
 
@@ -182,10 +185,12 @@ To list changes made after `1b6d4d3`, run `git log --numstat -M 1b6d4d3..`.
 - **Application shell (`app/`).** `PotatyApplication.kt` and `PotatyAppModel.kt` are the
   upstream application files, renamed and lightly edited. The workbench controller and its
   tests are new.
-- **Build and entry files.** `build.gradle.kts`, `settings.gradle.kts`, `ktlint.gradle`, the
-  Gradle wrapper and parts of `src/` come from upstream and were changed for the new modules,
-  dependency versions and Studio styles. `src/main/resources/index.html` was largely rewritten.
+- **Build and entry files.** `build.gradle.kts`, `settings.gradle.kts`, `ktlint.gradle`,
+  `gradle/libs.versions.toml` and parts of `src/` come from upstream and were changed for the
+  new modules, dependency versions and Studio styles. `src/main/resources/index.html` was
+  largely rewritten. The Gradle wrapper files are unchanged apart from line endings.
 - **Binary files.** Six binaries are identical to upstream: `gradle-wrapper.jar`,
   `favicon.png` and four JetBrains Mono `.woff2` fonts.
 
-The `backend/`, `shared/`, `docs/` and `.github/` trees have no upstream counterpart.
+The `backend/`, `shared/`, `docs/`, `.github/` and `tools/provenance/` trees are new in Potaty,
+apart from the label-wrapping code in `shared/layout-engine/.../LabelFormatter.kt` noted above.
