@@ -6,6 +6,8 @@
 
 <p align="center"><strong>Source in. Verifiable ASCII out.</strong></p>
 
+<p align="center">A modified fork of <a href="https://github.com/tuanchauict/MonoSketch">MonoSketch</a> by Tuan Chau (Apache-2.0), imported from upstream commit <code>5f94dad0</code> (2026-01-24): the manual editor in <code>libs/</code> is mostly MonoSketch code, and the backend and diagram pipeline were added here. See <a href="docs/DIFFERENCES_FROM_UPSTREAM.md">differences from upstream</a>.</p>
+
 <p align="center">
   <a href="https://github.com/potatohoney-p/potaty/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/potatohoney-p/potaty/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="LICENSE"><img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache--2.0-8eabb4?style=flat-square" /></a>
@@ -162,6 +164,7 @@ shared/renderer-codegen/   Mermaid, D2, PlantUML, Graphviz, Markdown
 shared/workbench-client/   Typed browser client and source orchestration
 src/                       Browser entry point, styles, and fonts
 docs/                      Architecture, operations, testing, and roadmap
+tools/provenance/          Script that measures overlap with upstream MonoSketch
 ```
 
 ## Build and verification
@@ -175,10 +178,26 @@ npm audit --audit-level=moderate
 ./gradlew test browserProductionWebpack :backend:installDist --no-daemon --no-parallel
 ```
 
-Windows uses `gradlew.bat`. The latest verified release gate covers 95 suites and 518 tests with
-zero failures or errors, a zero-finding moderate npm audit, the production browser bundle, backend
-distribution, PostgreSQL contract testing in CI, and a hardened container smoke test. See
-[Testing](docs/TESTING.md) and the live [CI workflow](https://github.com/potatohoney-p/potaty/actions/workflows/ci.yml).
+Windows uses `gradlew.bat`. The [CI workflow](https://github.com/potatohoney-p/potaty/actions/workflows/ci.yml)
+runs these commands on pushes to `main` and on pull requests, with a PostgreSQL service for the
+database contract test, then builds the backend container and smoke-tests it with a read-only
+filesystem and dropped capabilities. CI
+[run 30005949298](https://github.com/potatohoney-p/potaty/actions/runs/30005949298) for commit
+`1b6d4d3` (2026-07-23) passed. CI does not publish test counts; the counts in
+[Testing](docs/TESTING.md) come from a local run on 2026-07-23 and are not backed by a committed
+test report.
+
+## Development history
+
+- `c70cee0` (2026-06-23) imported MonoSketch at upstream commit `5f94dad0` as one commit, with
+  the product renamed. That commit had no NOTICE or README credit; they were added in `e9a605a`.
+- `e9a605a` (2026-07-23) added the backend, the `shared/` diagram modules, the workbench and the
+  documentation in a single commit, so the history does not show how that code was developed.
+- Parts of that work were built with AI coding agents, run through workflow scripts written by
+  the repository owner: build workflows with one agent per workstream, and review and fix
+  workflows with a separate verification step. The scripts are in `e9a605a` under
+  `tools/review/*.workflow.js`; they were removed from the tree in `1b6d4d3`. The repository
+  does not record which lines were written by agents and which by hand.
 
 ## Production scope and roadmap
 
@@ -209,9 +228,14 @@ the private process in [SECURITY.md](SECURITY.md).
 
 Potaty is licensed under the [Apache License 2.0](LICENSE).
 
-The manual ASCII editor foundation is derived from
-[MonoSketch](https://github.com/tuanchauict/MonoSketch), also under Apache-2.0. Potaty retains the
-upstream source notices in [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Potaty is a modified fork of [MonoSketch](https://github.com/tuanchauict/MonoSketch) by Tuan Chau
+(Copyright (c) 2023-2024, tuanchauict), also under Apache-2.0, imported from upstream commit
+`5f94dad0` (2026-01-24). The upstream git history was not carried into this repository. Derived
+files keep their upstream copyright headers. [NOTICE](NOTICE) summarizes the changes made to
+MonoSketch code, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists third-party
+components. [docs/DIFFERENCES_FROM_UPSTREAM.md](docs/DIFFERENCES_FROM_UPSTREAM.md) records, with
+the measurement method, how much of the code is still upstream: `libs/` is about 98% MonoSketch
+code, and about two-thirds of all current non-blank lines are new.
 
 Samsung Sharp Sans is proprietary and is not distributed in this repository. Potaty uses it only
 when a licensed local or deployment-provided copy exists, then falls back to bundled open fonts.
