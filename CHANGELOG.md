@@ -21,6 +21,21 @@ Notable Potaty changes are documented here. The project follows [Keep a Changelo
 - Restored MonoSketch copyright notices throughout derived editor modules and added explicit
   upstream attribution to `NOTICE` and third-party documentation.
 
+### Changed
+
+- The README names MonoSketch, the upstream commit and the import date directly under the
+  tagline, and a new "Development history" section states that parts of the code were built
+  with AI coding agents run through owner-written workflow scripts.
+- `NOTICE` has an Apache-2.0 section 4(b) modification notice. The label-wrapping code ported
+  into `shared/layout-engine` carries the MonoSketch notice of the file it came from.
+- New `docs/DIFFERENCES_FROM_UPSTREAM.md` records the upstream base, the measured overlap with
+  MonoSketch and the post-import commits; `tools/provenance/compare_upstream.py` reproduces the
+  measurement.
+- The editor footer links to MonoSketch again ("Potaty, based on MonoSketch"). The import had
+  replaced the upstream link with plain text.
+- The README and `docs/TESTING.md` state that the published test counts come from a local run
+  without a committed test report.
+
 ### Security
 
 - Imported repositories are treated as untrusted text and are never executed.

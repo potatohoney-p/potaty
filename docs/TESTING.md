@@ -39,6 +39,13 @@ Windows command after the release-hardening pass:
 - Docker was not installed on the review machine, so Compose interpolation, image build, and the
   PostgreSQL/container health smoke remain CI/staging evidence rather than a local pass.
 
+Evidence status of these figures: they were recorded from that local run, and no
+test report from it is committed. CI does not publish test counts. CI
+[run 30005949298](https://github.com/potatohoney-p/potaty/actions/runs/30005949298) ran the same
+Gradle tasks on Linux for commit `1b6d4d3` and passed, but GitHub no longer serves its logs
+(HTTP 410 when checked on 2026-12-21), so the counts cannot be confirmed from CI. They have not
+been re-run since 2026-07-23.
+
 The Maven OSV scan still emits one Jackson range hit for 2.18.9. The authoritative advisory marks
 2.18.9 fixed and OSV's enumerated vulnerable versions omit it; see [Security](../SECURITY.md). Treat
 this as an explicit scanner-data adjudication, not a clean-scan claim or a hidden suppression.
