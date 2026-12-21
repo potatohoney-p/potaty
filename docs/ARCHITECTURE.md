@@ -1,6 +1,6 @@
 # Architecture
 
-Potaty has two product surfaces: a browser Studio that orchestrates generation and displays evidence, and a manual ASCII editor built from the original drawing modules. The canonical artifact between ingestion and rendering is Diagram IR.
+Potaty has two product surfaces: a browser Studio that orchestrates generation and displays evidence, and a manual ASCII editor that is the [MonoSketch](https://github.com/tuanchauict/MonoSketch) editor (Apache-2.0), renamed and lightly modified. The ASCII renderer also draws through the MonoSketch bitmap and board modules. The canonical artifact between ingestion and rendering is Diagram IR. [Differences from upstream](DIFFERENCES_FROM_UPSTREAM.md) records which code comes from MonoSketch.
 
 ## System shape
 
@@ -35,10 +35,10 @@ H2 (development/tests) or PostgreSQL + pgvector
 | `shared/diagram-ir` | Serializable canonical graph, evidence model, validation, patches and coverage |
 | `shared/layout-engine` | Deterministic layout strategies and quality scoring |
 | `shared/render-core` | Maps IR and layout into the editor's drawing primitives |
-| `shared/renderer-ascii` | Produces whitespace-preserving ASCII output in the browser |
+| `shared/renderer-ascii` | Produces whitespace-preserving ASCII output in the browser by drawing through the MonoSketch bitmap and board modules in `libs/` |
 | `shared/renderer-codegen` | Produces Mermaid, D2, PlantUML, Graphviz and Markdown |
 | `shared/workbench-client` | Typed API client, polling and source-to-result orchestration |
-| `libs/*` | Manual editor, bitmap, shape, state, storage and UI primitives |
+| `libs/*` | Manual editor, bitmap, shape, state, storage and UI primitives from MonoSketch, renamed and with small Potaty changes (see [Differences from upstream](DIFFERENCES_FROM_UPSTREAM.md)) |
 
 ## Generation flow
 

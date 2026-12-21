@@ -18,8 +18,8 @@ repository.
 Licence and notices at the base commit:
 
 - The upstream `LICENSE` is the plain Apache-2.0 text. Its only "Copyright" line is the appendix
-  template (`Copyright [yyyy] [name of copyright owner]`). Potaty's [LICENSE](../LICENSE) is the
-  same text; only the line endings differ.
+  template (`Copyright [yyyy] [name of copyright owner]`). Potaty's [LICENSE](../LICENSE) is
+  byte-identical to the upstream file (same git blob, `261eeb9e`).
 - Upstream has no `NOTICE` file.
 - Upstream copyright notices are in source file headers: 237 files with
   `Copyright (c) 2023, tuanchauict`, 2 with `Copyright (c) 2023-2024, tuanchauict` and 1 with
@@ -81,8 +81,8 @@ the footer credit was restored in `7c0f017`.
 
 ### Current code (`1b6d4d3`) against `5f94dad0`
 
-`1b6d4d3` is the last commit before the December 2026 attribution changes (`7c0f017` to
-`90064c0`), which add notices, documentation, the comparison script and the footer link. The
+`1b6d4d3` is the last commit before the December 2026 attribution changes (from `7c0f017`
+on), which add notices, documentation, the comparison script and the footer link. The
 figures below are for `1b6d4d3`. Re-measured at `90064c0` with the same script, 19,057 of
 59,167 non-blank lines match upstream (32.2%; 67.8% new) and `libs/` is 98.0% upstream.
 
@@ -122,8 +122,12 @@ What "new" does and does not mean:
   `shared/layout-engine/.../LabelFormatter.kt` adapts the label-wrapping code of upstream
   `libs/shape/.../Text.kt` (about 30 lines; its header credits the upstream file).
   `shared/layout-engine` depends on the upstream `commons` and `graphicsgeo` modules, and
-  `shared/render-core` also depends on `shape`, so the ASCII rendering path reuses the
-  MonoSketch engine at build time.
+  `shared/render-core` also depends on `shape`. `shared/renderer-ascii` depends directly on
+  the upstream `graphicsgeo`, `shape`, `potaty-bitmap`, `potaty-bitmap-manager` and
+  `potaty-board` modules (upstream `monobitmap`, `monobitmap-manager` and `monoboard`). Its
+  source is one 72-line file, `AsciiRenderer.kt`, which draws the laid-out diagram with the
+  MonoSketch bitmap and board engine (`PotatyBitmapManager`, `PotatyBoard`). The ASCII
+  rendering path therefore reuses the MonoSketch engine at build time and at run time.
 
 ## Post-import changes
 
@@ -140,6 +144,8 @@ as deletions plus additions. Binary files are counted as files but not as lines.
 | `7c0f017` | 2026-12-21 | fix(ui): restore MonoSketch credit link in the editor footer | 1 | +23 / -1 | same |
 | `b3d130e` | 2026-12-21 | docs(license): add MonoSketch change notices and upstream comparison | 5 | +396 / -3 | same |
 | `90064c0` | 2026-12-21 | docs(readme): name MonoSketch up front and disclose agent-built work | 3 | +53 / -7 | same |
+| `e6c0de9` | 2026-12-21 | docs: re-measure upstream overlap with the attribution changes | 1 | +13 / -8 | same |
+| `2a0d620` | 2026-12-21 | fix(deps): update CSS build lockfile to clear npm audit advisories | 2 | +30 / -29 | same |
 
 Net change from the import to `1b6d4d3` (`git diff --shortstat -M c70cee0 1b6d4d3`): 529 files,
 +46,555 / -2,824.
@@ -156,7 +162,7 @@ backend, Diagram IR or renderers evolved. Its main parts, by `git log --numstat 
 | `docs/` | 24 | +1,826 |
 | `libs/` package and module rename | 204 renamed | +1,467 / -1,195 |
 | `libs/` other edits | 32 | +213 / -35 |
-| `tools/` (agent workflow scripts, review notes) | 7 | +919 |
+| `tools/`: 6 new agent workflow and review files, plus one added header line in the upstream script `tools/devops/remove_success_test_report` | 7 | +919 |
 | Planning document `llm_anything_to_diagram_service_plan.md` | 1 | +3,527 |
 | `.github/`, project documents, build files, lockfile | remaining files | see `git show --numstat e9a605a` |
 
@@ -165,7 +171,8 @@ reports under `docs/reviews/`, `docs/REPOSITORY_SETTINGS.md`, the planning docum
 upstream `Pipfile`, `Pipfile.lock`, `tools/dev-runner.py`,
 `tools/devops/remove_success_test_report`, `.run/` configurations and `libs/commons/README.md`.
 
-Later commits are not listed here; run `git log --numstat -M 90064c0..` to see them.
+The table stops at `2a0d620`. The commit that made the latest corrections to this page, and
+any later commits, are not listed; run `git log --numstat -M 2a0d620..` to see them.
 
 ## What remains upstream code
 
@@ -188,7 +195,10 @@ Later commits are not listed here; run `git log --numstat -M 90064c0..` to see t
 - **Build and entry files.** `build.gradle.kts`, `settings.gradle.kts`, `ktlint.gradle`,
   `gradle/libs.versions.toml` and parts of `src/` come from upstream and were changed for the
   new modules, dependency versions and Studio styles. `src/main/resources/index.html` was
-  largely rewritten. The Gradle wrapper files are unchanged apart from line endings.
+  largely rewritten. `gradlew`, `gradle/wrapper/gradle-wrapper.properties` and
+  `gradle-wrapper.jar` are byte-identical to upstream. `gradlew.bat` has the same text; upstream
+  stores it with CRLF line endings, this repository stores it with LF and `.gitattributes`
+  converts it to CRLF on checkout.
 - **Binary files.** Six binaries are identical to upstream: `gradle-wrapper.jar`,
   `favicon.png` and four JetBrains Mono `.woff2` fonts.
 

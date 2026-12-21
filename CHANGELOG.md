@@ -18,8 +18,9 @@ Notable Potaty changes are documented here. The project follows [Keep a Changelo
 - Hardened local container assets, CI verification, dependency updates, and repository maintenance templates.
 - Risk-ordered hosted-production roadmap plus consolidated security, testing, and browser QA
   documentation.
-- Restored MonoSketch copyright notices throughout derived editor modules and added explicit
-  upstream attribution to `NOTICE` and third-party documentation.
+- Explicit MonoSketch upstream attribution in `NOTICE` and third-party documentation. The
+  derived editor modules kept their upstream copyright headers in every public commit; the
+  import had removed the README credit and the footer link, and had added no `NOTICE`.
 
 ### Changed
 
@@ -35,6 +36,8 @@ Notable Potaty changes are documented here. The project follows [Keep a Changelo
   replaced the upstream link with plain text.
 - The README and `docs/TESTING.md` state that the published test counts come from a local run
   without a committed test report.
+- `docs/ARCHITECTURE.md` names MonoSketch as the source of the manual editor and of the bitmap
+  and board modules that the ASCII renderer draws through.
 
 ### Security
 
@@ -98,6 +101,9 @@ Notable Potaty changes are documented here. The project follows [Keep a Changelo
   structure recovery message instead of timing out after the full polling window.
 - Containers use localhost binding, a non-root backend user, a read-only filesystem, dropped capabilities, and required local secrets.
 - Samsung Sharp Sans binaries are not redistributed without a valid licence; JetBrains Mono includes its SIL OFL 1.1 text.
+- The build-time CSS lockfile now resolves `nanoid` 3.3.20, `postcss` 8.5.35,
+  `postcss-selector-parser` 6.1.6 and `source-map-js` 1.3.0, which clears the four advisories
+  that made the CI `npm audit` step fail. `package.json` is unchanged.
 
 ### Known limitations
 
