@@ -77,13 +77,15 @@ methods agree to within two percentage points.
 The import changed the product name, removed upstream links from the README and from the
 editor footer, and dropped upstream CI workflows and IDE settings. It added no NOTICE and no
 README credit. `NOTICE` and `THIRD_PARTY_NOTICES.md` were added in `e9a605a` (2026-07-23), and
-the footer credit was restored in `7c0f017`.
+the footer credit was restored in December 2026 (commit "fix(ui): restore MonoSketch credit link
+in the editor footer").
 
 ### Current code (`1b6d4d3`) against `5f94dad0`
 
-`1b6d4d3` is the last commit before the December 2026 attribution changes (from `7c0f017`
-on), which add notices, documentation, the comparison script and the footer link. The
-figures below are for `1b6d4d3`. Re-measured at `90064c0` with the same script, 19,057 of
+`1b6d4d3` is the last commit before the December 2026 attribution changes (from the footer
+credit commit on), which add notices, documentation, the comparison script and the footer link.
+The figures below are for `1b6d4d3`. Re-measured after the commit "docs(readme): name
+MonoSketch up front and disclose agent-built work" with the same script, 19,057 of
 59,167 non-blank lines match upstream (32.2%; 67.8% new) and `libs/` is 98.0% upstream.
 
 | Scope | Non-blank lines | Matching upstream | New in Potaty |
@@ -141,11 +143,11 @@ as deletions plus additions. Binary files are counted as files but not as lines.
 | `e9a605a` | 2026-07-23 | feat: publish the source-grounded Potaty preview | 538 (277 added, 52 modified, 206 renamed, 3 deleted) | +51,923 / -2,634 | 744 files, +70,076 / -20,787 |
 | `71755bc` | 2026-07-23 | chore: fix Dependabot Docker scope | 1 | +0 / -9 | same |
 | `1b6d4d3` | 2026-07-23 | docs: polish public repository presentation (#12) | 38 (22 deleted, 15 modified, 1 renamed) | +114 / -5,663 | 39 files, +235 / -5,784 |
-| `7c0f017` | 2026-12-21 | fix(ui): restore MonoSketch credit link in the editor footer | 1 | +23 / -1 | same |
-| `b3d130e` | 2026-12-21 | docs(license): add MonoSketch change notices and upstream comparison | 5 | +396 / -3 | same |
-| `90064c0` | 2026-12-21 | docs(readme): name MonoSketch up front and disclose agent-built work | 3 | +53 / -7 | same |
-| `e6c0de9` | 2026-12-21 | docs: re-measure upstream overlap with the attribution changes | 1 | +13 / -8 | same |
-| `2a0d620` | 2026-12-21 | fix(deps): update CSS build lockfile to clear npm audit advisories | 2 | +30 / -29 | same |
+| (by subject) | 2026-12-21 | fix(ui): restore MonoSketch credit link in the editor footer | 1 | +23 / -1 | same |
+| (by subject) | 2026-12-21 | docs(license): add MonoSketch change notices and upstream comparison | 5 | +396 / -3 | same |
+| (by subject) | 2026-12-21 | docs(readme): name MonoSketch up front and disclose agent-built work | 3 | +53 / -7 | same |
+| (by subject) | 2026-12-21 | docs: re-measure upstream overlap with the attribution changes | 1 | +13 / -8 | same |
+| (by subject) | 2026-12-21 | fix(deps): update CSS build lockfile to clear npm audit advisories | 2 | +30 / -29 | same |
 
 Net change from the import to `1b6d4d3` (`git diff --shortstat -M c70cee0 1b6d4d3`): 529 files,
 +46,555 / -2,824.
@@ -171,8 +173,10 @@ reports under `docs/reviews/`, `docs/REPOSITORY_SETTINGS.md`, the planning docum
 upstream `Pipfile`, `Pipfile.lock`, `tools/dev-runner.py`,
 `tools/devops/remove_success_test_report`, `.run/` configurations and `libs/commons/README.md`.
 
-The table stops at `2a0d620`. The commit that made the latest corrections to this page, and
-any later commits, are not listed; run `git log --numstat -M 2a0d620..` to see them.
+The 2026-12-21 commits are named by subject because their commit IDs depend on how they are
+merged into `main`; find one with `git log --grep "<subject>"`. The table stops at the lockfile
+commit. The commits that made later corrections to this page are not listed; run
+`git log --numstat -M 1b6d4d3..` to see all December 2026 commits.
 
 ## What remains upstream code
 
