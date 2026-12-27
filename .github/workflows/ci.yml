@@ -57,7 +57,7 @@ jobs:
           cache: npm
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@90ddb51e90a5fd9ba75f40cf85156b7b41bf76a3 # v6
+        uses: gradle/actions/setup-gradle@5b381b84ae67cfd6bc638ca6a296a6683f72d9b1 # v6
 
       - name: Install locked JavaScript dependencies
         run: npm ci
